@@ -1,0 +1,376 @@
+/* ===== Base & Layout ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #f1f5f9 100%);
+  background-size: 400% 400%;
+  animation: gradient-shift 15s ease infinite;
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* ===== Social Widget Container ===== */
+.social-widget {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 2.5rem 3rem 2rem;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 24px;
+  backdrop-filter: blur(12px);
+  box-shadow: 
+    0 4px 30px rgba(0, 0, 0, 0.08),
+    0 1px 3px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.social-widget:hover {
+  transform: translateY(-4px);
+  box-shadow: 
+    0 12px 40px rgba(0, 0, 0, 0.12),
+    0 4px 12px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.widget-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1e293b;
+  letter-spacing: -0.02em;
+  text-align: center;
+  background: linear-gradient(135deg, #1e293b 0%, #475569 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.widget-subtitle {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: #64748b;
+  text-align: center;
+  margin-top: -0.5rem;
+}
+
+.widget-hint {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: #94a3b8;
+  text-align: center;
+  margin-top: 0.5rem;
+  transition: opacity 0.3s ease;
+}
+
+.social-widget:hover .widget-hint {
+  color: #64748b;
+}
+
+/* ===== SVG Container ===== */
+#svg-container {
+  zoom: 2;
+  filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.15));
+  transition: filter 0.4s ease;
+}
+
+#svg-container:hover {
+  filter: drop-shadow(0 15px 35px rgba(0, 0, 0, 0.2));
+}
+
+/* ===== Icon Groups - Base State ===== */
+#id-repo-ghost-twich,
+#id-repo-ghost-instagram,
+#id-repo-ghost-facebook,
+#id-repo-ghost-linkelind {
+  cursor: pointer;
+  outline: none;
+}
+
+/* Accessibility - Focus visible states */
+#id-repo-ghost-twich:focus-visible,
+#id-repo-ghost-instagram:focus-visible,
+#id-repo-ghost-facebook:focus-visible,
+#id-repo-ghost-linkelind:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* ===== Icon Opacity States ===== */
+#id-repo-ghost-instagram .container-g-icons g,
+#id-repo-ghost-facebook .container-g-icons g,
+#id-repo-ghost-linkelind .container-g-icons g,
+#id-repo-ghost-twich .container-g-icons g {
+  opacity: 0.6;
+  transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#id-repo-ghost-instagram:hover .container-g-icons g,
+#id-repo-ghost-facebook:hover .container-g-icons g,
+#id-repo-ghost-linkelind:hover .container-g-icons g,
+#id-repo-ghost-twich:hover .container-g-icons g,
+#id-repo-ghost-instagram:focus .container-g-icons g,
+#id-repo-ghost-facebook:focus .container-g-icons g,
+#id-repo-ghost-linkelind:focus .container-g-icons g,
+#id-repo-ghost-twich:focus .container-g-icons g {
+  opacity: 1;
+}
+
+/* ===== Smooth Transitions for All Animated Elements ===== */
+#id-03-instagram,
+#id-01-facebook,
+#id-04-linkelind,
+#id-02-twich,
+.react-path-v1,
+.react-path-v2 {
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+              filter 0.3s ease;
+}
+
+/* ===== Hover & Focus Lift Effects ===== */
+#id-repo-ghost-instagram:hover #id-03-instagram,
+#id-repo-ghost-facebook:hover #id-01-facebook,
+#id-repo-ghost-linkelind:hover #id-04-linkelind,
+#id-repo-ghost-twich:hover #id-02-twich,
+#id-repo-ghost-instagram:focus #id-03-instagram,
+#id-repo-ghost-facebook:focus #id-01-facebook,
+#id-repo-ghost-linkelind:focus #id-04-linkelind,
+#id-repo-ghost-twich:focus #id-02-twich {
+  transform: translateY(-12px);
+}
+
+#id-repo-ghost-instagram:hover .react-path-v1,
+#id-repo-ghost-facebook:hover .react-path-v1,
+#id-repo-ghost-linkelind:hover .react-path-v1,
+#id-repo-ghost-twich:hover .react-path-v1,
+#id-repo-ghost-instagram:focus .react-path-v1,
+#id-repo-ghost-facebook:focus .react-path-v1,
+#id-repo-ghost-linkelind:focus .react-path-v1,
+#id-repo-ghost-twich:focus .react-path-v1 {
+  transform: translateY(-7px);
+}
+
+#id-repo-ghost-instagram:hover .react-path-v2,
+#id-repo-ghost-facebook:hover .react-path-v2,
+#id-repo-ghost-linkelind:hover .react-path-v2,
+#id-repo-ghost-twich:hover .react-path-v2,
+#id-repo-ghost-instagram:focus .react-path-v2,
+#id-repo-ghost-facebook:focus .react-path-v2,
+#id-repo-ghost-linkelind:focus .react-path-v2,
+#id-repo-ghost-twich:focus .react-path-v2 {
+  transform: translateY(-3px);
+}
+
+/* ===== Brand Color Glows on Hover & Focus ===== */
+#id-repo-ghost-twich:hover .container-g-icons rect,
+#id-repo-ghost-twich:hover .react-path-v1 rect,
+#id-repo-ghost-twich:hover .react-path-v2 rect,
+#id-repo-ghost-twich:focus .container-g-icons rect,
+#id-repo-ghost-twich:focus .react-path-v1 rect,
+#id-repo-ghost-twich:focus .react-path-v2 rect {
+  filter: drop-shadow(0 0 8px rgba(145, 70, 255, 0.8));
+}
+
+#id-repo-ghost-linkelind:hover .container-g-icons rect,
+#id-repo-ghost-linkelind:hover .react-path-v1 rect,
+#id-repo-ghost-linkelind:hover .react-path-v2 rect,
+#id-repo-ghost-linkelind:focus .container-g-icons rect,
+#id-repo-ghost-linkelind:focus .react-path-v1 rect,
+#id-repo-ghost-linkelind:focus .react-path-v2 rect {
+  filter: drop-shadow(0 0 8px rgba(10, 102, 194, 0.8));
+}
+
+#id-repo-ghost-facebook:hover .container-g-icons rect,
+#id-repo-ghost-facebook:hover .react-path-v1 rect,
+#id-repo-ghost-facebook:hover .react-path-v2 rect,
+#id-repo-ghost-facebook:focus .container-g-icons rect,
+#id-repo-ghost-facebook:focus .react-path-v1 rect,
+#id-repo-ghost-facebook:focus .react-path-v2 rect {
+  filter: drop-shadow(0 0 8px rgba(24, 119, 242, 0.8));
+}
+
+#id-repo-ghost-instagram:hover .container-g-icons rect,
+#id-repo-ghost-instagram:hover .react-path-v1 rect,
+#id-repo-ghost-instagram:hover .react-path-v2 rect,
+#id-repo-ghost-instagram:focus .container-g-icons rect,
+#id-repo-ghost-instagram:focus .react-path-v1 rect,
+#id-repo-ghost-instagram:focus .react-path-v2 rect {
+  filter: drop-shadow(0 0 8px rgba(228, 64, 95, 0.8));
+}
+
+/* ===== Active/Click State - Subtle press feedback ===== */
+#id-repo-ghost-instagram:active #id-03-instagram,
+#id-repo-ghost-facebook:active #id-01-facebook,
+#id-repo-ghost-linkelind:active #id-04-linkelind,
+#id-repo-ghost-twich:active #id-02-twich {
+  transform: translateY(-8px) scale(0.97);
+  transition: transform 0.1s ease;
+}
+
+/* ===== Platform Line Animations (Fixed) ===== */
+@keyframes float-lines {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(-4px);
+    opacity: 0.8;
+  }
+}
+
+#line-animation-v1 {
+  animation: float-lines 4s infinite ease-in-out;
+  stroke-dasharray: 300;
+  stroke-dashoffset: 0;
+}
+
+#line-animation-v2 {
+  animation: float-lines 4s infinite ease-in-out;
+  animation-delay: 0.5s;
+  stroke-dasharray: 250;
+  stroke-dashoffset: 0;
+}
+
+/* ===== Subtle idle animation for icons ===== */
+@keyframes subtle-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+#id-repo-ghost-twich,
+#id-repo-ghost-instagram,
+#id-repo-ghost-facebook,
+#id-repo-ghost-linkelind {
+  animation: subtle-float 6s infinite ease-in-out;
+}
+
+#id-repo-ghost-instagram {
+  animation-delay: 0s;
+}
+
+#id-repo-ghost-facebook {
+  animation-delay: 0.3s;
+}
+
+#id-repo-ghost-linkelind {
+  animation-delay: 0.6s;
+}
+
+#id-repo-ghost-twich {
+  animation-delay: 0.9s;
+}
+
+/* Pause idle animation on hover/focus for crisp interaction */
+#id-repo-ghost-twich:hover,
+#id-repo-ghost-instagram:hover,
+#id-repo-ghost-facebook:hover,
+#id-repo-ghost-linkelind:hover,
+#id-repo-ghost-twich:focus,
+#id-repo-ghost-instagram:focus,
+#id-repo-ghost-facebook:focus,
+#id-repo-ghost-linkelind:focus {
+  animation-play-state: paused;
+}
+
+/* ===== Focus Ring Styling ===== */
+#id-repo-ghost-twich:focus,
+#id-repo-ghost-instagram:focus,
+#id-repo-ghost-facebook:focus,
+#id-repo-ghost-linkelind:focus {
+  outline: none;
+}
+
+#id-repo-ghost-twich:focus-visible,
+#id-repo-ghost-instagram:focus-visible,
+#id-repo-ghost-facebook:focus-visible,
+#id-repo-ghost-linkelind:focus-visible {
+  outline: 2px dashed #3b82f6;
+  outline-offset: 4px;
+}
+
+/* ===== Responsive Styles ===== */
+@media (max-width: 480px) {
+  .social-widget {
+    padding: 1.5rem 2rem 1.25rem;
+    gap: 1rem;
+    margin: 1rem;
+    border-radius: 20px;
+  }
+  
+  .widget-title {
+    font-size: 1.25rem;
+  }
+  
+  .widget-subtitle {
+    font-size: 0.8rem;
+  }
+  
+  #svg-container {
+    zoom: 1.5;
+  }
+}
+
+@media (max-width: 360px) {
+  #svg-container {
+    zoom: 1.3;
+  }
+}
+
+/* ===== Touch Device Optimizations ===== */
+@media (hover: none) and (pointer: coarse) {
+  /* Larger touch targets on mobile */
+  #id-repo-ghost-twich,
+  #id-repo-ghost-instagram,
+  #id-repo-ghost-facebook,
+  #id-repo-ghost-linkelind {
+    /* Disable hover-based idle animation on touch devices */
+    animation: none;
+  }
+  
+  /* Make hover effects work on tap */
+  #id-repo-ghost-twich:active #id-03-instagram,
+  #id-repo-ghost-facebook:active #id-01-facebook,
+  #id-repo-ghost-linkelind:active #id-04-linkelind,
+  #id-repo-ghost-twich:active #id-02-twich {
+    transform: translateY(-10px);
+  }
+  
+  .widget-hint {
+    display: none;
+  }
+}
+
+/* ===== Reduced Motion Preference ===== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  body {
+    background-size: 100% 100%;
+    animation: none;
+  }
+}
